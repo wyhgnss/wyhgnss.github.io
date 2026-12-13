@@ -3,7 +3,7 @@
 
   const state = { manifest: null, coastline: null, frameIndex: 0, cache: new Map(), canvases: [], currentData: null, timer: null, selected: null, last3DPoint: null, view: "maps", historyRequestId: 0 };
   const palette = [[48,18,59],[65,69,171],[42,159,214],[27,207,212],[97,208,79],[249,231,33],[244,138,44],[198,32,40]];
-  const layerNames = ["Low", "Middle", "High"];
+  const layerNames = ["Low", "Mid", "High"];
   const $ = (selector) => document.querySelector(selector);
   const basePath = new URL("../data/", document.currentScript.src).href;
   const assetPath = new URL(".", document.currentScript.src).href;
@@ -212,7 +212,7 @@
     const beijingLabel = new Date(utcTime.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 16).replace("T", " ");
     $("#frame-time").textContent = utcLabel;
     $("#analysis-time").textContent = utcLabel + " UTC";
-    $("#analysis-time-beijing").textContent = beijingLabel + " Beijing (UTC+8)";
+    $("#analysis-time-beijing").textContent = beijingLabel + " Beijing";
     renderFlatMaps(data);
     if (state.view === "stack") await renderStack(data);
   }
@@ -233,11 +233,11 @@
     const plot = document.getElementById("stack-plot");
     await Plotly.react(plot, traces, {
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
-      ...lpwPlotStyle.text(theme.text),
+      ...lpwPlotStyle.text(theme.text, { stack: true }),
       scene: { bgcolor: "rgba(0,0,0,0)", camera: lpwPlotStyle.stackCamera(), aspectratio: { x: 2.2, y: 1.15, z: 1.12 },
         xaxis: { title: "Longitude", nticks: 5, color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
         yaxis: { title: "Latitude", tickvals: [-60, 0, 60], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
-        zaxis: { title: "", tickvals: [0, layerGap, layerGap * 2], ticktext: ["Low","Middle","High"], color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid } }
+        zaxis: { title: "", tickvals: [0, layerGap, layerGap * 2], ticktext: layerNames, color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid } }
     }, { responsive: true, displaylogo: false });
     plot.dataset.pointClickReadyAt = String(performance.now() + 1500);
     if (!plot.dataset.pointClickBound) {

@@ -86,7 +86,7 @@
       time: new Uint16Array(buffer, 0, count),
       station: new Uint8Array(buffer, stationOffset, count),
       low: new Int16Array(buffer, valuesOffset, count),
-      middle: new Int16Array(buffer, valuesOffset + count * 2, count),
+      mid: new Int16Array(buffer, valuesOffset + count * 2, count),
       high: new Int16Array(buffer, valuesOffset + count * 4, count)
     };
   }
@@ -167,9 +167,9 @@
       `# Time zone: ${state.manifest.time_zone} (dataset time)`,
       "# Units: mm",
       "# Low layer: surface-900 hPa",
-      "# Middle layer: 900-700 hPa",
+      "# Mid layer: 900-700 hPa",
       "# High layer: 700-300 hPa",
-      "dataset_time\tlow_lpw_mm\tmiddle_lpw_mm\thigh_lpw_mm"
+      "dataset_time\tlow_lpw_mm\tmid_lpw_mm\thigh_lpw_mm"
     ];
 
     for (let row = 0; row < state.arrays.station.length; row += 1) {
@@ -177,7 +177,7 @@
       lines.push([
         timeForRow(row),
         (state.arrays.low[row] * scale).toFixed(2),
-        (state.arrays.middle[row] * scale).toFixed(2),
+        (state.arrays.mid[row] * scale).toFixed(2),
         (state.arrays.high[row] * scale).toFixed(2)
       ].join("\t"));
     }

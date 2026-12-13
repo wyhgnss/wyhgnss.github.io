@@ -26,7 +26,7 @@
 ### 2.1 三层定义
 
 - Low：surface–900 hPa。
-- Middle：900–700 hPa。
+- Mid：900–700 hPa。
 - High：700–300 hPa。
 
 ### 2.2 模型逻辑
@@ -71,7 +71,7 @@ Python 实现：`lpw/pipeline/lpw_model.py`。
 - 清单：`lpw/data/manifest.json`
 - 帧：`lpw/data/frames/YYYYMMDDTHHMMSSZ.bin.gz`
 - 显示网格：181 × 360（1°，`stride=4`）。
-- 数据顺序：Low、Middle、High，little-endian `int16`。
+- 数据顺序：Low、Mid、High，little-endian `int16`。
 - 比例：`0.01 mm`；缺测值：`-32768`。
 - 浏览器端由 `lpw/assets/lpw.js` 解码。
 
@@ -211,20 +211,20 @@ GitHub Actions 自带的 `schedule` 已关闭；原45分钟新鲜度门限也已
 - MIMIC：按年份和 UTC 日期列出 GitHub Release NC 文件。
 - MIMIC 产品不显示 SHA-256；产品卡片按可用宽度自动排列，窄屏下允许 UTC 时刻、文件大小和 `Download` 按钮换行。
 - GNSS：用户直接在地图选择站点，不显示无用站号。
-- GNSS TXT 列：`dataset_time`、`low_lpw_mm`、`middle_lpw_mm`、`high_lpw_mm`。
+- GNSS TXT 列：`dataset_time`、`low_lpw_mm`、`mid_lpw_mm`、`high_lpw_mm`。
 - TXT 为 UTF-8、Tab 分隔，由浏览器现场生成。
 - GNSS 下载地图容器使用 `aspect-ratio: 2 / 1`，避免全球地图上下出现大块空白。
 
-两页的正文和说明文字统一使用 `lpw.css` 中的 `--reading-size`。图表根据正文的实际字号设置坐标轴、图例和悬浮提示，窗口缩放时同步更新。
+两页的正文和说明文字统一使用 `lpw.css` 中的 `--reading-size`。折线图、图例和悬浮提示随正文字号缩放，三维叠放图的坐标轴字号单独按图表基准字号的 80% 设置。
 
 整理时缓存版本：
 
-- 两页共用图表脚本：`assets/plot-style.js?v=20261213-1`
-- 主页面 CSS：`assets/lpw.css?v=20261213-1`
-- 主页面 MIMIC：`assets/lpw.js?v=20261213-1`
-- 主页面 GNSS：`assets/gnss.js?v=20261213-1`
-- 下载页 CSS：`assets/lpw.css?v=20261213-1`
-- 下载页脚本：`assets/download.js?v=20261213-1`
+- 两页共用图表脚本：`assets/plot-style.js?v=20261213-3`
+- 主页面 CSS：`assets/lpw.css?v=20261213-3`
+- 主页面 MIMIC：`assets/lpw.js?v=20261213-3`
+- 主页面 GNSS：`assets/gnss.js?v=20261213-3`
+- 下载页 CSS：`assets/lpw.css?v=20261213-3`
+- 下载页脚本：`assets/download.js?v=20261213-2`
 
 修改 CSS/JS 后必须更新使用它的 HTML 查询参数，否则线上可能继续使用旧缓存。
 
@@ -303,6 +303,8 @@ python -m http.server 8768 --bind 127.0.0.1
 - 2026-11-09：下载页品牌同步为 `SHAPER / LPW`；MIMIC 产品卡片改为时间、大小和紧凑下载按钮单行排列。
 - 2026-11-09：关闭 Actions 自带定时和45分钟门限；腾讯云 SCF 改为每5分钟检查源站、已发布时次及活动工作流，仅对未发布新产品触发一次更新。
 - 2026-12-13：主页、下载页和图表的最小字号与介绍文字一致，调整了窄屏导航、时间控件和下载列表。
+- 2026-12-13：前端图层名称统一为 `Mid`，GNSS TXT 中层列名改为 `mid_lpw_mm`。MIMIC NetCDF 变量名仍为 `lpw_middle`，以兼容历史文件。
+- 2026-12-13：两页基础字号下调 1 px，单独缩小 MIMIC 和 GNSS 三维坐标轴文字。团队名称改为 `INSIGHT Group`，本地时间保留 `Beijing` 标识。
 
 ## 11. 推荐的新会话开场提示
 

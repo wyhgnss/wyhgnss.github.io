@@ -7,7 +7,7 @@
   <meta name="description" content="Hourly global MIMIC-derived layered precipitable water and historical GNSS station LPW observations.">
   <title>Real-time LPW | Yuhao Wu</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("lpw-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="assets/lpw.css?v=20261213-1">
+  <link rel="stylesheet" href="assets/lpw.css?v=20261213-3">
 </head>
 <body>
   <header class="topbar">
@@ -43,8 +43,8 @@
             <div class="affiliation-copy"><strong>Wuhan University</strong><small>School of Geodesy and Geomatics</small></div>
           </div>
           <div class="hero-info-card affiliation-block research-block">
-            <div class="team-logo-frame"><img src="assets/team-logo.png" alt="INSIGHT Innovative Satellite Geodesy Research Team logo"></div>
-            <div class="affiliation-copy"><span>Research group</span><strong>INSIGHT Team</strong><small>Innovative Satellite Geodesy</small></div>
+            <div class="team-logo-frame"><img src="assets/team-logo.png" alt="INSIGHT Group logo"></div>
+            <div class="affiliation-copy"><strong>INSIGHT Group</strong><small>Innovative Satellite Geodesy</small></div>
           </div>
           <article class="hero-info-card analysis-time-card"><span>Analysis time</span><strong id="analysis-time">—</strong><small id="analysis-time-beijing" class="analysis-local-time">—</small></article>
           <article class="hero-info-card selected-point-card"><span>Selected point</span><strong id="selected-point">Click a map</strong></article>
@@ -76,8 +76,8 @@
           <canvas id="map-low" class="map" width="360" height="181" aria-label="Low-layer precipitable water map. Click to inspect a location."></canvas>
         </article>
         <article class="map-panel">
-          <header><div><span class="layer-number">02</span><h2>Middle layer</h2></div><p>900 – 700 hPa</p></header>
-          <canvas id="map-mid" class="map" width="360" height="181" aria-label="Middle-layer precipitable water map. Click to inspect a location."></canvas>
+          <header><div><span class="layer-number">02</span><h2>Mid layer</h2></div><p>900 – 700 hPa</p></header>
+          <canvas id="map-mid" class="map" width="360" height="181" aria-label="Mid-layer precipitable water map. Click to inspect a location."></canvas>
         </article>
         <article class="map-panel">
           <header><div><span class="layer-number">03</span><h2>High layer</h2></div><p>700 – 300 hPa</p></header>
@@ -90,7 +90,7 @@
           <p class="eyebrow">VERTICAL CONTEXT</p>
           <h2>Three moisture layers,<br>one atmosphere.</h2>
           <p>Drag to rotate, scroll to zoom, and click any layer to inspect its three-day moisture history.</p>
-          <div class="layer-key"><i class="low"></i><span>Low · surface–900 hPa</span><i class="mid"></i><span>Middle · 900–700 hPa</span><i class="high"></i><span>High · 700–300 hPa</span></div>
+          <div class="layer-key"><i class="low"></i><span>Low · surface–900 hPa</span><i class="mid"></i><span>Mid · 900–700 hPa</span><i class="high"></i><span>High · 700–300 hPa</span></div>
         </div>
         <div id="stack-plot" aria-label="Three-dimensional stacked moisture layers"></div>
       </div>
@@ -125,7 +125,7 @@
           <p class="eyebrow">HISTORICAL GNSS ARCHIVE</p>
           <h2 id="gnss-heading">Station observations<br><em>across the globe.</em></h2>
         </div>
-        <p>Select a date and observation time to compare low-, middle-, and high-layer GNSS LPW. Stations without data at the selected time are simply omitted.</p>
+        <p>Select a date and observation time to compare low-, mid-, and high-layer GNSS LPW. Stations without data at the selected time are simply omitted.</p>
       </header>
 
       <div class="gnss-workspace">
@@ -154,8 +154,8 @@
             <div id="gnss-map-low" class="gnss-map" aria-label="Historical low-layer GNSS LPW station map"></div>
           </article>
           <article class="map-panel gnss-map-panel">
-            <header><div><span class="layer-number">02</span><h2>Middle layer</h2></div><p>900 – 700 hPa</p></header>
-            <div id="gnss-map-mid" class="gnss-map" aria-label="Historical middle-layer GNSS LPW station map"></div>
+            <header><div><span class="layer-number">02</span><h2>Mid layer</h2></div><p>900 – 700 hPa</p></header>
+            <div id="gnss-map-mid" class="gnss-map" aria-label="Historical mid-layer GNSS LPW station map"></div>
           </article>
           <article class="map-panel gnss-map-panel">
             <header><div><span class="layer-number">03</span><h2>High layer</h2></div><p>700 – 300 hPa</p></header>
@@ -167,7 +167,7 @@
             <p class="eyebrow">STATION LAYERS</p>
             <h3>Three GNSS moisture layers.</h3>
             <p>Drag to rotate, scroll to zoom, and click a station marker to inspect its complete available record.</p>
-            <div class="layer-key"><i class="low"></i><span>Low · surface–900 hPa</span><i class="mid"></i><span>Middle · 900–700 hPa</span><i class="high"></i><span>High · 700–300 hPa</span></div>
+            <div class="layer-key"><i class="low"></i><span>Low · surface–900 hPa</span><i class="mid"></i><span>Mid · 900–700 hPa</span><i class="high"></i><span>High · 700–300 hPa</span></div>
           </div>
           <div id="gnss-stack-plot" aria-label="Historical GNSS LPW three-dimensional station layers"></div>
         </div>
@@ -185,7 +185,7 @@
         <div class="gnss-history-copy">
           <p class="eyebrow">STATION HISTORY</p>
           <h2>One station,<br>every available epoch.</h2>
-          <p>Click a station in either GNSS view to display its complete low-, middle-, and high-layer LPW record. Missing epochs remain absent and do not interrupt the query.</p>
+          <p>Click a station in either GNSS view to display its complete low-, mid-, and high-layer LPW record. Missing epochs remain absent and do not interrupt the query.</p>
           <div id="gnss-selected-station" class="gnss-selected-station">Select a station marker to begin.</div>
         </div>
         <div class="chart-card gnss-chart-card">
@@ -203,8 +203,8 @@
   </main>
 
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="assets/plot-style.js?v=20261213-1"></script>
-  <script src="assets/lpw.js?v=20261213-1"></script>
-  <script src="assets/gnss.js?v=20261213-1"></script>
+  <script src="assets/plot-style.js?v=20261213-3"></script>
+  <script src="assets/lpw.js?v=20261213-3"></script>
+  <script src="assets/gnss.js?v=20261213-3"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   const scriptUrl = document.currentScript.src;
   const dataPath = new URL("../data/gnss/", scriptUrl);
   const assetPath = new URL(".", scriptUrl);
-  const layerNames = ["Low", "Middle", "High"];
+  const layerNames = ["Low", "Mid", "High"];
   const layerColors = ["#48d5c8", "#f2cc60", "#f05d5e"];
   const DEFAULT_GNSS_DATE = "2023-05-20";
   const colorscale = [[0,"#30123b"],[.14,"#4145ab"],[.29,"#2a9fd6"],[.43,"#1bcfd4"],[.57,"#61d04f"],[.72,"#f9e721"],[.86,"#f48a2c"],[1,"#c62028"]];
@@ -66,13 +66,13 @@
       time: new Uint16Array(buffer, 0, count),
       station: new Uint8Array(buffer, stationOffset, count),
       low: new Int16Array(buffer, valuesOffset, count),
-      middle: new Int16Array(buffer, valuesOffset + count * 2, count),
+      mid: new Int16Array(buffer, valuesOffset + count * 2, count),
       high: new Int16Array(buffer, valuesOffset + count * 4, count)
     };
   }
 
   function value(row, layer) {
-    return state.arrays[["low", "middle", "high"][layer]][row] * state.manifest.scale;
+    return state.arrays[["low", "mid", "high"][layer]][row] * state.manifest.scale;
   }
 
   function rowsAtTime(index) {
@@ -240,7 +240,7 @@
     await Plotly.react(plot, [...boundaries, ...coastlines, ...markers], {
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
       margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
-      ...lpwPlotStyle.text(theme.text),
+      ...lpwPlotStyle.text(theme.text, { stack: true }),
       scene: {
         bgcolor: "rgba(0,0,0,0)",
         camera: lpwPlotStyle.stackCamera(),

@@ -12,7 +12,7 @@
     }
     try{document.documentElement.dataset.theme=localStorage.getItem("lpw-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}
   </script>
-  <link rel="stylesheet" href="assets/lpw.css?v=20261213-1">
+  <link rel="stylesheet" href="assets/lpw.css?v=20261213-3">
 </head>
 <body>
   <header class="topbar">
@@ -50,7 +50,7 @@
       <div class="download-copy">
         <p class="eyebrow">MIMIC LPW NETCDF</p>
         <h2 id="mimic-download-heading">Global 0.25° gridded products</h2>
-        <p>Select an archive year and an available UTC date. Each listed file contains one analysis time and the Low, Middle, and High LPW grids.</p>
+        <p>Select an archive year and an available UTC date. Each listed file contains one analysis time and the Low, Mid, and High LPW grids.</p>
         <label class="download-field" for="mimic-year">
           <span>Archive year</span>
           <select id="mimic-year" disabled></select>
@@ -97,7 +97,7 @@
         </dl>
         <div class="download-format">
           <span>TXT columns</span>
-          <code>dataset_time · low_lpw_mm · middle_lpw_mm · high_lpw_mm</code>
+          <code>dataset_time · low_lpw_mm · mid_lpw_mm · high_lpw_mm</code>
         </div>
         <button id="download-button" class="download-button" type="button" disabled>
           <span aria-hidden="true">↓</span> Download station TXT
@@ -114,7 +114,7 @@
       <div class="download-note-grid">
         <article><strong>MIMIC NetCDF-4</strong><p>One UTC analysis time per file on the native 721 × 1440 global grid, with packed 0.01 mm values.</p></article>
         <article><strong>Plain text</strong><p>Tab-separated UTF-8 text with metadata comments and one observation per row.</p></article>
-        <article><strong>Three atmospheric layers</strong><p>Low: surface–900 hPa · Middle: 900–700 hPa · High: 700–300 hPa.</p></article>
+        <article><strong>Three atmospheric layers</strong><p>Low: surface–900 hPa · Mid: 900–700 hPa · High: 700–300 hPa.</p></article>
         <article><strong>Dataset time</strong><p>The source GNSS time vector has no time-zone metadata, so timestamps are not relabeled as UTC or Beijing time.</p></article>
       </div>
     </section>
@@ -126,7 +126,7 @@
   </main>
 
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="assets/plot-style.js?v=20261213-1"></script>
-  <script src="assets/download.js?v=20261213-1"></script>
+  <script src="assets/plot-style.js?v=20261213-3"></script>
+  <script src="assets/download.js?v=20261213-2"></script>
 </body>
 </html>

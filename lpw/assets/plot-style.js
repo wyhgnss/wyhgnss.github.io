@@ -1,4 +1,4 @@
-// Match the introductory text on both pages, including Plotly's pixel-based labels.
+// Keep Plotly labels in sync with the responsive text on both pages.
 const lpwPlotStyle = (() => {
   const compact = window.matchMedia("(max-width: 580px)");
 
@@ -6,12 +6,20 @@ const lpwPlotStyle = (() => {
     return Math.ceil(parseFloat(getComputedStyle(document.body).fontSize));
   }
 
-  function text(color) {
-    const size = readingSize();
-    return { font: { color, family: "Inter, sans-serif", size }, hoverlabel: { font: { size } } };
+  // Projected 3D axes appear larger than labels in the flat plots.
+  function plotSize(size, stack) {
+    return stack ? Math.round(size * 0.8) : size;
   }
 
-  // Leave room below the layers for the enlarged longitude and latitude labels.
+  function text(color, { stack = false } = {}) {
+    const size = readingSize();
+    return {
+      font: { color, family: "Inter, sans-serif", size: plotSize(size, stack) },
+      hoverlabel: { font: { size } }
+    };
+  }
+
+  // Leave room below the layers for the longitude and latitude labels.
   function stackCamera() {
     return compact.matches
       ? { eye: { x: 2.90, y: -3.10, z: 2.35 }, center: { x: 0, y: 0, z: -.27 } }
@@ -31,8 +39,10 @@ const lpwPlotStyle = (() => {
     timer = setTimeout(() => {
       const size = readingSize();
       for (const plot of document.querySelectorAll(".js-plotly-plot")) {
-        if (!plot.clientWidth || !plot.layout || plot.layout.font?.size === size) continue;
-        Plotly.relayout(plot, { "font.size": size, "hoverlabel.font.size": size });
+        if (!plot.clientWidth || !plot.layout) continue;
+        const fontSize = plotSize(size, plot.layout.scene);
+        if (plot.layout.font?.size === fontSize && plot.layout.hoverlabel?.font?.size === size) continue;
+        Plotly.relayout(plot, { "font.size": fontSize, "hoverlabel.font.size": size });
       }
     }, 120);
   });
