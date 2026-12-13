@@ -232,11 +232,12 @@
     }));
     const plot = document.getElementById("stack-plot");
     await Plotly.react(plot, traces, {
-      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 0, r: 0, t: 10, b: 10 }, showlegend: false,
-      scene: { bgcolor: "rgba(0,0,0,0)", camera: { eye: { x: 1.45, y: -1.55, z: 1.15 } }, aspectratio: { x: 2.2, y: 1.15, z: 1.12 },
-        xaxis: { title: "Longitude", color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
-        yaxis: { title: "Latitude", color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
-        zaxis: { title: "Layer", tickvals: [0, layerGap, layerGap * 2], ticktext: ["Low","Middle","High"], color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid } }
+      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
+      ...lpwPlotStyle.text(theme.text),
+      scene: { bgcolor: "rgba(0,0,0,0)", camera: lpwPlotStyle.stackCamera(), aspectratio: { x: 2.2, y: 1.15, z: 1.12 },
+        xaxis: { title: "Longitude", nticks: 5, color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
+        yaxis: { title: "Latitude", tickvals: [-60, 0, 60], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
+        zaxis: { title: "", tickvals: [0, layerGap, layerGap * 2], ticktext: ["Low","Middle","High"], color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid } }
     }, { responsive: true, displaylogo: false });
     plot.dataset.pointClickReadyAt = String(performance.now() + 1500);
     if (!plot.dataset.pointClickBound) {
@@ -279,9 +280,9 @@
       const series = [0, 1, 2].map((layer) => frames.map((data) => data ? valueAt(data, layer, state.selected.row, state.selected.column) : null));
       const theme = plotTheme();
       Plotly.react("history-plot", series.map((values, layer) => ({ x: state.manifest.frames.map((frame) => frame.timestamp), y: values, name: layerNames[layer], mode: "lines", line: { color: ["#48d5c8", "#f2cc60", "#f05d5e"][layer], width: 2 }, hovertemplate: "%{y:.2f} mm<extra></extra>" })), {
-        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 54, r: 24, t: 30, b: 50 },
-        font: { color: theme.text, family: "Inter, sans-serif", size: 11 }, legend: { orientation: "h", x: 0, y: 1.12 }, hovermode: "x",
-        xaxis: { gridcolor: theme.grid, zeroline: false }, yaxis: { title: "LPW (mm)", rangemode: "tozero", gridcolor: theme.grid, zerolinecolor: theme.zero }
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 56, r: 20, t: 60, b: 50 },
+        ...lpwPlotStyle.text(theme.text), legend: { orientation: "h", x: .5, xanchor: "center", y: 1.03, yanchor: "bottom" }, hovermode: "x",
+        xaxis: { automargin: true, gridcolor: theme.grid, zeroline: false }, yaxis: { title: "LPW (mm)", automargin: true, rangemode: "tozero", gridcolor: theme.grid, zerolinecolor: theme.zero }
       }, { responsive: true, displaylogo: false });
       $("#history-status").textContent = available === frames.length
         ? `${available} hourly frames loaded`

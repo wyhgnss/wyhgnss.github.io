@@ -350,7 +350,7 @@
       margin: { l: 0, r: 0, t: 0, b: 0 },
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
-      font: { color: theme.text, family: "Inter, sans-serif", size: 11 },
+      ...lpwPlotStyle.text(theme.text),
       showlegend: false,
       geo: {
         projection: { type: "equirectangular" },

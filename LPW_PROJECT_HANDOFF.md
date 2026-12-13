@@ -1,10 +1,10 @@
 # Real-time LPW 项目交接与上下文恢复
 
 > 新会话开始时先读本文件，再读 `lpw/pipeline/README.md`，然后执行 `git status --short`。
-> 最近整理：2026-11-09（Asia/Shanghai）。
+> 最近整理：2026-12-13（Asia/Shanghai）。
 > 整理时分支：`main`。
-> 整理前 HEAD：`5d39040ae1ce0b69e1a9522a55bd331abb8bb982`。
-> 整理前工作区干净；整理后只有本文件等待提交。
+> 整理前 HEAD：`b103439c8895f9c49a0234f97c39d0047c9dd063`。
+> 整理前工作区干净。
 
 ## 1. 一分钟恢复当前状态
 
@@ -188,6 +188,7 @@ GitHub Actions 自带的 `schedule` 已关闭；原45分钟新鲜度门限也已
 - `lpw/index.html`
 - `lpw/download.html`
 - `lpw/assets/lpw.css`
+- `lpw/assets/plot-style.js`（两页的 Plotly 字号设置）
 - `lpw/assets/lpw.js`
 - `lpw/assets/gnss.js`
 - `lpw/assets/download.js`
@@ -208,19 +209,22 @@ GitHub Actions 自带的 `schedule` 已关闭；原45分钟新鲜度门限也已
 
 - 顶部菜单 `Download data` 打开 `lpw/download.html`。
 - MIMIC：按年份和 UTC 日期列出 GitHub Release NC 文件。
-- MIMIC 产品不显示 SHA-256；UTC 时刻、文件大小和紧凑的 `Download` 按钮在同一行，产品卡片为桌面三列、平板两列、手机一列。
+- MIMIC 产品不显示 SHA-256；产品卡片按可用宽度自动排列，窄屏下允许 UTC 时刻、文件大小和 `Download` 按钮换行。
 - GNSS：用户直接在地图选择站点，不显示无用站号。
 - GNSS TXT 列：`dataset_time`、`low_lpw_mm`、`middle_lpw_mm`、`high_lpw_mm`。
 - TXT 为 UTF-8、Tab 分隔，由浏览器现场生成。
 - GNSS 下载地图容器使用 `aspect-ratio: 2 / 1`，避免全球地图上下出现大块空白。
 
+两页的正文和说明文字统一使用 `lpw.css` 中的 `--reading-size`。图表根据正文的实际字号设置坐标轴、图例和悬浮提示，窗口缩放时同步更新。
+
 整理时缓存版本：
 
-- 主页面 CSS：`assets/lpw.css?v=20261109-2`
-- 主页面 MIMIC：`assets/lpw.js?v=20261101-2`
-- 主页面 GNSS：`assets/gnss.js?v=20261101-9`
-- 下载页 CSS：`assets/lpw.css?v=20261109-2`
-- 下载页脚本：`assets/download.js?v=20261109-2`
+- 两页共用图表脚本：`assets/plot-style.js?v=20261213-1`
+- 主页面 CSS：`assets/lpw.css?v=20261213-1`
+- 主页面 MIMIC：`assets/lpw.js?v=20261213-1`
+- 主页面 GNSS：`assets/gnss.js?v=20261213-1`
+- 下载页 CSS：`assets/lpw.css?v=20261213-1`
+- 下载页脚本：`assets/download.js?v=20261213-1`
 
 修改 CSS/JS 后必须更新使用它的 HTML 查询参数，否则线上可能继续使用旧缓存。
 
@@ -298,6 +302,7 @@ python -m http.server 8768 --bind 127.0.0.1
 - 2026-11-09：主页品牌更新为 `SHAPER / LPW` 和 `SHAPER model`；MIMIC 下载卡片移除 SHA-256 文案并改为三列响应式布局。
 - 2026-11-09：下载页品牌同步为 `SHAPER / LPW`；MIMIC 产品卡片改为时间、大小和紧凑下载按钮单行排列。
 - 2026-11-09：关闭 Actions 自带定时和45分钟门限；腾讯云 SCF 改为每5分钟检查源站、已发布时次及活动工作流，仅对未发布新产品触发一次更新。
+- 2026-12-13：主页、下载页和图表的最小字号与介绍文字一致，调整了窄屏导航、时间控件和下载列表。
 
 ## 11. 推荐的新会话开场提示
 

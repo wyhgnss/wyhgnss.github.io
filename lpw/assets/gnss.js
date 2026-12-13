@@ -173,7 +173,7 @@
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
         margin: { l: 4, r: 4, t: 4, b: 4 },
-        font: { color: theme.text, family: "Inter, sans-serif", size: 11 },
+        ...lpwPlotStyle.text(theme.text),
         showlegend: false,
         geo: geoStyle({ x: [0, 1], y: [0, 1] })
       }, { responsive: true, displaylogo: false, scrollZoom: false });
@@ -239,14 +239,15 @@
 
     await Plotly.react(plot, [...boundaries, ...coastlines, ...markers], {
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      margin: { l: 0, r: 0, t: 10, b: 10 }, showlegend: false,
+      margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
+      ...lpwPlotStyle.text(theme.text),
       scene: {
         bgcolor: "rgba(0,0,0,0)",
-        camera: { eye: { x: 1.45, y: -1.55, z: 1.18 } },
+        camera: lpwPlotStyle.stackCamera(),
         aspectratio: { x: 2.2, y: 1.15, z: 1.22 },
-        xaxis: { title: "Longitude", range: [-180, 180], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
-        yaxis: { title: "Latitude", range: [-90, 90], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
-        zaxis: { title: "Layer", range: [-1, gap * 2 + 1], tickvals: [0, gap, gap * 2], ticktext: layerNames, color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid }
+        xaxis: { title: "Longitude", nticks: 5, range: [-180, 180], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
+        yaxis: { title: "Latitude", tickvals: [-60, 0, 60], range: [-90, 90], color: theme.muted, gridcolor: theme.grid, zerolinecolor: theme.grid },
+        zaxis: { title: "", range: [-1, gap * 2 + 1], tickvals: [0, gap, gap * 2], ticktext: layerNames, color: theme.text, gridcolor: theme.grid, zerolinecolor: theme.grid }
       }
     }, { responsive: true, displaylogo: false });
     bind3DStationClick(plot);
@@ -322,11 +323,11 @@
       hovertemplate: "%{y:.2f} mm<extra></extra>"
     })), {
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      margin: { l: 54, r: 24, t: 42, b: 54 },
-      font: { color: theme.text, family: "Inter, sans-serif", size: 11 },
-      legend: { orientation: "h", x: 0, y: 1.1 }, hovermode: "x",
-      xaxis: { gridcolor: theme.grid, zeroline: false, rangeslider: { visible: true, thickness: .08 } },
-      yaxis: { title: "GNSS LPW (mm)", rangemode: "tozero", gridcolor: theme.grid, zerolinecolor: theme.zero }
+      margin: { l: 56, r: 20, t: 60, b: 50 },
+      ...lpwPlotStyle.text(theme.text),
+      legend: { orientation: "h", x: .5, xanchor: "center", y: 1.03, yanchor: "bottom" }, hovermode: "x",
+      xaxis: { automargin: true, gridcolor: theme.grid, zeroline: false, rangeslider: { visible: true, thickness: .08 } },
+      yaxis: { title: "GNSS LPW (mm)", automargin: true, rangemode: "tozero", gridcolor: theme.grid, zerolinecolor: theme.zero }
     }, { responsive: true, displaylogo: false });
   }
 
