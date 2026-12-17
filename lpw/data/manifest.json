@@ -1,6 +1,6 @@
 {
   "product": "MIMIC Layered Precipitable Water",
-  "updated_at": "2026-12-17T13:56:50.608790Z",
+  "updated_at": "2026-12-17T15:52:15.921315Z",
   "source": "https://bin.ssec.wisc.edu/pub/mtpw2/data/",
   "model_version": "8ef88f351066a8de",
   "grid": {
@@ -16,66 +16,6 @@
     "display_resolution_degrees": 1.0
   },
   "frames": [
-    {
-      "timestamp": "2026-12-14T03:00:00Z",
-      "url": "frames/20261214T030000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.030000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T04:00:00Z",
-      "url": "frames/20261214T040000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.040000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T05:00:00Z",
-      "url": "frames/20261214T050000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.050000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T06:00:00Z",
-      "url": "frames/20261214T060000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.060000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T07:00:00Z",
-      "url": "frames/20261214T070000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.070000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T08:00:00Z",
-      "url": "frames/20261214T080000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.080000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T09:00:00Z",
-      "url": "frames/20261214T090000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.090000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T10:00:00Z",
-      "url": "frames/20261214T100000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.100000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T11:00:00Z",
-      "url": "frames/20261214T110000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.110000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T12:00:00Z",
-      "url": "frames/20261214T120000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.120000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T13:00:00Z",
-      "url": "frames/20261214T130000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.130000.nc"
-    },
-    {
-      "timestamp": "2026-12-14T14:00:00Z",
-      "url": "frames/20261214T140000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261214.140000.nc"
-    },
     {
       "timestamp": "2026-12-14T15:00:00Z",
       "url": "frames/20261214T150000Z.bin.gz",
@@ -300,6 +240,11 @@
       "timestamp": "2026-12-17T02:00:00Z",
       "url": "frames/20261217T020000Z.bin.gz",
       "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261217.020000.nc"
+    },
+    {
+      "timestamp": "2026-12-17T14:00:00Z",
+      "url": "frames/20261217T140000Z.bin.gz",
+      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261217.140000.nc"
     }
   ]
 }
