@@ -1,6 +1,6 @@
 {
   "product": "MIMIC Layered Precipitable Water",
-  "updated_at": "2026-12-30T18:31:10.787673Z",
+  "updated_at": "2026-12-30T21:16:47.523885Z",
   "source": "https://bin.ssec.wisc.edu/pub/mtpw2/data/",
   "model_version": "8ef88f351066a8de",
   "grid": {
@@ -16,11 +16,6 @@
     "display_resolution_degrees": 1.0
   },
   "frames": [
-    {
-      "timestamp": "2026-12-27T19:00:00Z",
-      "url": "frames/20261227T190000Z.bin.gz",
-      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261227.190000.nc"
-    },
     {
       "timestamp": "2026-12-27T20:00:00Z",
       "url": "frames/20261227T200000Z.bin.gz",
@@ -345,6 +340,11 @@
       "timestamp": "2026-12-30T18:00:00Z",
       "url": "frames/20261230T180000Z.bin.gz",
       "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261230.180000.nc"
+    },
+    {
+      "timestamp": "2026-12-30T19:00:00Z",
+      "url": "frames/20261230T190000Z.bin.gz",
+      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261230.190000.nc"
     }
   ]
 }
