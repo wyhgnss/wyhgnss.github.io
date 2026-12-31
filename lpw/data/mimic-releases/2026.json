@@ -11413,7 +11413,17 @@
       "model_version": "8ef88f351066a8de",
       "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261231.170000.nc",
       "release_tag": "mimic-lpw-2026-12"
+    },
+    {
+      "timestamp": "2026-12-31T18:00:00Z",
+      "date": "2026-12-31",
+      "url": "https://github.com/wyhgnss/wyhgnss.github.io/releases/download/mimic-lpw-2026-12/mimic_lpw_0p25_20261231T180000Z.nc",
+      "bytes": 3023615,
+      "sha256": "3eaaf6215d006ceb1e585b4af5b75596b804f4feb5a29ec430621dfaaf8c8353",
+      "model_version": "8ef88f351066a8de",
+      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202612/comp20261231.180000.nc",
+      "release_tag": "mimic-lpw-2026-12"
     }
   ],
-  "updated_at": "2026-12-31T17:00:00Z"
+  "updated_at": "2026-12-31T18:00:00Z"
 }
