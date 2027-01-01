@@ -200,10 +200,20 @@
       "model_version": "8ef88f351066a8de",
       "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202701/comp20270101.210000.nc",
       "release_tag": "mimic-lpw-2027-01"
+    },
+    {
+      "timestamp": "2027-01-01T22:00:00Z",
+      "date": "2027-01-01",
+      "url": "https://github.com/wyhgnss/wyhgnss.github.io/releases/download/mimic-lpw-2027-01/mimic_lpw_0p25_20270101T220000Z.nc",
+      "bytes": 3028859,
+      "sha256": "c625be1a4690028c3946cde1a6a2277205e7026e500d31616494de7601b49e20",
+      "model_version": "8ef88f351066a8de",
+      "source_url": "https://bin.ssec.wisc.edu/pub/mtpw2/data/202701/comp20270101.220000.nc",
+      "release_tag": "mimic-lpw-2027-01"
     }
   ],
   "product": "MIMIC Layered Precipitable Water",
   "format": "NetCDF-4",
   "resolution_degrees": 0.25,
-  "updated_at": "2027-01-01T21:00:00Z"
+  "updated_at": "2027-01-01T22:00:00Z"
 }
